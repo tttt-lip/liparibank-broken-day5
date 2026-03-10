@@ -16,7 +16,7 @@ import java.util.List;
 public class BankConsole {
 
     private final List<Customer> customers = new ArrayList<>();
-    private final List<Account>  accounts  = new ArrayList<>();
+    private final List<Account> accounts = new ArrayList<>();
 
     public static void main(String[] args) throws Exception {
         new BankConsole().run();
@@ -36,8 +36,8 @@ public class BankConsole {
         try (Connection conn = DatabaseManager.getConnection()) {
             try (PreparedStatement ps = conn.prepareStatement(
                     "INSERT INTO customers (fiscal_code, first_name, last_name) VALUES (?,?,?)")) {
-                insertCustomer(ps, "RSSMRA85M01H501Z", "Mario",   "Rossi");
-                insertCustomer(ps, "BNCNNA90L50C351X", "Anna",    "Bianchi");
+                insertCustomer(ps, "RSSMRA85M01H501Z", "Mario", "Rossi");
+                insertCustomer(ps, "BNCNNA90L50C351X", "Anna", "Bianchi");
                 insertCustomer(ps, "VRDBRT75L10C351Y", "Roberto", "Verdi");
             }
             try (PreparedStatement ps = conn.prepareStatement(
@@ -45,26 +45,30 @@ public class BankConsole {
                 insertAccount(ps, "IT60A0542811101000000001001", new BigDecimal("5000.00"), 1);
                 insertAccount(ps, "IT60A0542811101000000002002", new BigDecimal("3000.00"), 1);
                 insertAccount(ps, "IT60A0542811101000000003003", new BigDecimal("10000.00"), 2);
-                insertAccount(ps, "IT60A0542811101000000004004", new BigDecimal("1500.00"),  3);
+                insertAccount(ps, "IT60A0542811101000000004004", new BigDecimal("1500.00"), 3);
             }
         }
     }
 
     private static void insertCustomer(PreparedStatement ps,
-            String cf, String fn, String ln) throws SQLException {
-        ps.setString(1, cf); ps.setString(2, fn); ps.setString(3, ln);
+                                       String cf, String fn, String ln) throws SQLException {
+        ps.setString(1, cf);
+        ps.setString(2, fn);
+        ps.setString(3, ln);
         ps.executeUpdate();
     }
 
     private static void insertAccount(PreparedStatement ps,
-            String iban, BigDecimal bal, long custId) throws SQLException {
-        ps.setString(1, iban); ps.setBigDecimal(2, bal); ps.setLong(3, custId);
+                                      String iban, BigDecimal bal, long custId) throws SQLException {
+        ps.setString(1, iban);
+        ps.setBigDecimal(2, bal);
+        ps.setLong(3, custId);
         ps.executeUpdate();
     }
 
     private void loadData() throws SQLException {
         try (Connection conn = DatabaseManager.getConnection();
-             Statement  stmt = conn.createStatement()) {
+             Statement stmt = conn.createStatement()) {
             try (ResultSet rs = stmt.executeQuery(
                     "SELECT id, fiscal_code, first_name, last_name FROM customers ORDER BY last_name")) {
                 while (rs.next()) {
@@ -88,13 +92,12 @@ public class BankConsole {
         }
     }
 
-<<<<<<< HEAD
     /**
      * Stampa il riepilogo dei clienti.
      *
      * <p>Versione semplice — una riga per cliente con numero di conti.
      */
-    public void printReport() {
+    public void printReportBase() {
         System.out.println("\n── Report Clienti ───────────────────────────────────");
         System.out.printf("%-20s %-25s %10s%n", "Cod. Fiscale", "Nome", "N. Conti");
         System.out.println("─".repeat(57));
@@ -109,7 +112,7 @@ public class BankConsole {
         System.out.printf("  Totale clienti: %d  |  Totale conti: %d%n",
                 customers.size(), accounts.size());
     }
-=======
+
     /**
      * Stampa il riepilogo dei clienti.
      *
@@ -137,5 +140,4 @@ public class BankConsole {
         System.out.printf("  Totale clienti: %d  |  Totale conti: %d%n",
                 customers.size(), accounts.size());
     }
->>>>>>> feature/advanced-reporting
 }
