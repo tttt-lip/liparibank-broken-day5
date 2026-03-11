@@ -27,7 +27,12 @@ public class BankConsole {
         System.out.println("║  LipariBank — Day 5  |  Git Bugs         ║");
         System.out.println("╚══════════════════════════════════════════╝");
         DatabaseManager.initializeSchema();
-        insertSampleData();
+        try {
+            insertSampleData();
+        }catch (SQLException e){
+            // Il database ha già dei simple
+            System.out.println("ERROR - "+e);
+        }
         loadData();
         printReport();
     }
